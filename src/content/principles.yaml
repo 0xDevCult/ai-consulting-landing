@@ -1,0 +1,34 @@
+- id: team-builds
+  order: 1
+  title: The team builds the factory itself
+  body: >-
+    We have no ready-made, out-of-the-box solution. Your team builds the agents and rules
+    for its stack and codebase together with us. What a team builds itself, it later
+    maintains.
+- id: everything-stays
+  order: 2
+  title: Everything stays with you
+  body: >-
+    The knowledge base, decision log, prompt templates and policies live in your
+    repository as part of the codebase and keep working after we leave.
+- id: review-by-impact
+  order: 3
+  title: Review scaled to impact
+  body: >-
+    Tasks that touch one module go through automated checks. For tasks that affect other
+    teams, the agent itself sends the change to architecture review.
+- id: edit-instructions
+  order: 4
+  title: Developers edit the instructions
+  body: >-
+    The main change for a developer: they edit the instructions for agents, and the code
+    comes out of them. Fixing agent code by hand is like patching a binary after the
+    compiler.
+- id: smaller-teams
+  order: 5
+  title: Teams get smaller
+  body: >-
+    After adoption, a team of six does the same work with two or three people: agents take
+    over testing and part of the engineering work. Departments that would never get
+    developers assigned get one person who builds tools for them with agents on the ready
+    factory.

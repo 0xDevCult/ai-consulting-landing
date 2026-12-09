@@ -1,0 +1,44 @@
+---
+import Section from "@/components/primitives/Section.astro";
+import SectionHeader from "@/components/primitives/SectionHeader.astro";
+
+const items = [
+  {
+    title: "Your code stays in your perimeter",
+    body: "Agents work through a single LLM gateway. Sensitive tasks run on models on your own servers. Code and data go only to providers you approve.",
+  },
+  {
+    title: "Every model request is logged",
+    body: "The gateway logs all requests to model providers, isolates API keys and enforces token budgets per team.",
+  },
+  {
+    title: "Agents follow the same rules as people",
+    body: "No agent reviews its own code. Changes that affect other teams go to a human architecture review.",
+  },
+  {
+    title: "People stay accountable",
+    body: "People set the boundaries, accept the result and own every decision. Git shows which change came from an agent and which from a person.",
+  },
+];
+---
+
+<Section id="trust" tone="dark">
+  <div class="split">
+    <SectionHeader
+      id="trust"
+      label="AI privacy, security and ethics"
+      heading="Private, secure and responsible AI"
+      lead="Speed must not cost you control. We build the Software Factory so that your code, your data and your decisions stay yours."
+    />
+    <ul class="grid-2" role="list">
+      {
+        items.map((item) => (
+          <li class="item">
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>

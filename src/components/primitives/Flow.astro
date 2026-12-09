@@ -1,0 +1,34 @@
+---
+export interface FlowItem {
+  title: string;
+  body?: string | undefined;
+  kind?: "agent" | "human" | "accent";
+}
+
+interface Props {
+  label: string;
+  items: FlowItem[];
+  vertical?: boolean;
+}
+
+const { label, items, vertical = false } = Astro.props;
+---
+
+<ol class="flow" role="list" aria-label={label} data-vertical={vertical ? "" : undefined}>
+  {
+    items.map((item, index) => (
+      <>
+        {index > 0 && (
+          <li data-arrow aria-hidden="true">
+            <span class="flow-arrow-col">↓</span>
+            <span class="flow-arrow-row">→</span>
+          </li>
+        )}
+        <li data-kind={item.kind === "agent" ? undefined : item.kind}>
+          <strong>{item.title}</strong>
+          {item.body && <span>{item.body}</span>}
+        </li>
+      </>
+    ))
+  }
+</ol>

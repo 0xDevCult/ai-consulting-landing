@@ -1,0 +1,50 @@
+---
+import Section from "@/components/primitives/Section.astro";
+import SectionHeader from "@/components/primitives/SectionHeader.astro";
+
+const problems = [
+  {
+    title: "AI stays a tool of individual developers",
+    body: "Everyone uses their own tools, prompts and approaches. One person knows the techniques that work, and they never reach other teams.",
+  },
+  {
+    title: "The bottleneck moves downstream",
+    body: "Code gets written faster, but task definition, review, testing, fixes, approvals and deployment take more and more time.",
+  },
+  {
+    title: "Agents lack engineering context",
+    body: "Requirements live in Jira, knowledge lives in Confluence and in developers' heads, and architecture rules live in code review history. The agent cannot reach this knowledge.",
+  },
+  {
+    title: "The result is hard to measure",
+    body: "There is more code and there are more pull requests. But it is unclear whether tasks reach release faster, whether the team ships more, or whether rework has grown.",
+  },
+];
+---
+
+<Section id="problem" tone="dark">
+  <div class="split">
+    <SectionHeader
+      id="problem"
+      label="The problem"
+      heading="AI speeds up writing code. It does not necessarily speed up delivery."
+      lead="Developers already write code in Cursor and Claude Code and finish individual tasks faster. The team as a whole speeds up much less."
+    />
+    <div class="stack" data-gap="lg">
+      <ul class="grid-2" role="list">
+        {
+          problems.map((problem) => (
+            <li class="item">
+              <h3>{problem.title}</h3>
+              <p>{problem.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="callout">
+        To make the whole team faster, faster coding is not enough. You have to rebuild the full
+        path of a task, from requirement to production.
+      </p>
+    </div>
+  </div>
+</Section>

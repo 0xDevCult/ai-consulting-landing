@@ -1,0 +1,215 @@
+---
+import { SITE } from "@/config/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const lastUpdated = "9 December 2026";
+const mail = `mailto:${SITE.email}`;
+---
+
+<BaseLayout title="Legal & Privacy" description={`Legal information, privacy policy and company details for ${SITE.brand} — ${SITE.legalEntity}.`}>
+  <article class="section" aria-labelledby="legal-heading">
+    <div class="frame">
+      <div class="stack" data-gap="lg">
+        <header class="stack">
+          <p class="label"><a href="/">Home</a> / Legal</p>
+          <h1 id="legal-heading">Legal &amp; Privacy</h1>
+          <p class="label">Last updated: {lastUpdated}</p>
+        </header>
+
+        <div class="prose">
+          <h2 id="company">Company details</h2>
+          <p>
+            Information provided pursuant to Article 5 of EU Directive 2000/31/EC (E-Commerce Directive)
+            and § 4 of the Estonian Information Society Services Act.
+          </p>
+          <ul>
+            <li><strong>Legal name:</strong> {SITE.legalEntity}</li>
+            <li><strong>Legal form:</strong> Osaühing (OÜ), Estonian private limited company</li>
+            <li><strong>Registry code:</strong> 17303489</li>
+            <li><strong>VAT number:</strong> EE102890545</li>
+            <li><strong>Registered address:</strong> Sombre tee 2, Suurupi küla, Harju maakond, Harku vald, 76907 Estonia</li>
+            <li><strong>Register:</strong> Estonian Commercial Register, <a href="https://ariregister.rik.ee" rel="noopener">ariregister.rik.ee</a></li>
+            <li><strong>Email:</strong> <a href={mail}>{SITE.email}</a></li>
+          </ul>
+          <p>
+            <strong>EU Online Dispute Resolution:</strong> The European Commission provides a platform
+            for online dispute resolution: <a href="https://ec.europa.eu/consumers/odr" rel="noopener">ec.europa.eu/consumers/odr</a>.
+            We are not obligated to participate in dispute resolution proceedings before a consumer
+            arbitration board.
+          </p>
+
+          <h2 id="privacy">Privacy policy</h2>
+          <p>
+            This policy explains how {SITE.legalEntity} processes personal data in accordance with the
+            General Data Protection Regulation (EU) 2016/679.
+          </p>
+
+          <h3>1. Data controller</h3>
+          <p>
+            The data controller responsible for processing your personal data is {SITE.legalEntity},
+            Sombre tee 2, Suurupi küla, 76907 Estonia. Email: <a href={mail}>{SITE.email}</a>.
+          </p>
+
+          <h3 id="data-collected">2. Data we collect</h3>
+          <p>
+            We collect specific categories of personal data depending on how you interact with us.
+            <strong>We do not collect sensitive data</strong> such as health information, religious
+            beliefs or biometrics.
+          </p>
+          <p><strong>Identity data</strong>, collected during client interactions and call bookings:</p>
+          <ul>
+            <li><strong>Name</strong>: to address you appropriately</li>
+            <li><strong>Title</strong>: if provided, to understand your role</li>
+            <li><strong>Company name</strong>: to understand your business context</li>
+          </ul>
+          <p><strong>Contact data</strong>, collected when you reach out or engage our services:</p>
+          <ul>
+            <li><strong>Email address</strong>: to respond to inquiries and deliver services</li>
+            <li><strong>Phone number</strong>: if provided, for project communication</li>
+            <li><strong>Billing or delivery address</strong>: if provided, for invoicing purposes</li>
+          </ul>
+          <p><strong>Technical data</strong>, collected automatically when you visit our websites:</p>
+          <ul>
+            <li><strong>Page views and unique visitors</strong>: to count visits and distinct UUID-based sessions</li>
+            <li><strong>Behavioral basics</strong>: to understand bounce rates and session duration</li>
+            <li><strong>Traffic sources</strong>: to see referrers and UTM parameters</li>
+            <li><strong>Device information</strong>: browser, operating system, screen size and device type</li>
+            <li><strong>Location</strong>: country level, from anonymized geodata</li>
+          </ul>
+          <p><strong>We will never sell your data to third parties.</strong></p>
+
+          <h3>3. How we use your data</h3>
+          <ul>
+            <li>Address your inquiries and deliver our services</li>
+            <li>Improve website functionality and user experience</li>
+            <li>Send opted-in communications, updates and newsletters</li>
+            <li>Process payments and manage client relationships</li>
+            <li>Comply with legal obligations</li>
+          </ul>
+
+          <h3>4. Legal basis for processing</h3>
+          <table>
+            <thead>
+              <tr><th>Purpose</th><th>Legal basis (GDPR)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Responding to inquiries</td><td>Art. 6(1)(b): pre-contractual measures</td></tr>
+              <tr><td>Performing services</td><td>Art. 6(1)(b): contract performance</td></tr>
+              <tr><td>Sending marketing emails</td><td>Art. 6(1)(a): consent, withdrawable at any time</td></tr>
+              <tr><td>Website analytics (Umami, cookieless)</td><td>Art. 6(1)(f): legitimate interest, no consent banner required</td></tr>
+              <tr><td>Tax compliance</td><td>Art. 6(1)(c): legal obligation</td></tr>
+            </tbody>
+          </table>
+
+          <h3>5. Data retention</h3>
+          <p>
+            We retain your personal data only as long as necessary for the purposes outlined here,
+            unless longer retention is required by law.
+          </p>
+          <ul>
+            <li><strong>Inquiry data:</strong> 6 months after last contact</li>
+            <li><strong>Client data:</strong> 7 years after the relationship ends (legal requirement)</li>
+            <li><strong>Marketing subscriptions:</strong> until you unsubscribe</li>
+            <li><strong>Analytics:</strong> aggregated and anonymized, no personal data retained</li>
+          </ul>
+
+          <h3>6. Third-party services</h3>
+          <ul>
+            <li>
+              <strong>GitHub Pages</strong> (hosting), operated by GitHub, Inc. (Microsoft). May process IP
+              addresses for security. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>.
+            </li>
+            <li>
+              <strong>Cloudflare</strong> (DNS and security). Processes IP addresses for DNS and security.
+              <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare Privacy Policy</a>.
+            </li>
+            <li>
+              <strong>Cal.com</strong> (call booking). When you book a call, Cal.com processes the name,
+              email address and notes you enter. <a href="https://cal.com/privacy" rel="noopener">Cal.com Privacy Policy</a>.
+            </li>
+            <li><strong>Umami Analytics</strong> (self-hosted). Privacy-focused, no cookies, IP anonymized. Hosted in Germany.</li>
+          </ul>
+
+          <h3>7. International transfers</h3>
+          <p>Transfers outside the EEA are protected by:</p>
+          <ul>
+            <li><strong>GitHub/Microsoft:</strong> EU-U.S. Data Privacy Framework</li>
+            <li><strong>Cloudflare:</strong> Standard Contractual Clauses (SCCs)</li>
+          </ul>
+
+          <h3>8. Contact and booking</h3>
+          <p>
+            This website has no contact form. You contact us by email, or you book a call through
+            Cal.com. Email messages go directly from your mailbox to ours.
+          </p>
+
+          <h3>9. Automated decision-making</h3>
+          <p>We do not use automated decision-making or profiling (GDPR Article 22).</p>
+
+          <h3>10. Email marketing</h3>
+          <p>
+            If you subscribe to our newsletter or marketing communications, you may unsubscribe at any
+            time using the link provided in each email. We honor all unsubscribe requests promptly.
+          </p>
+
+          <h2 id="analytics">Analytics</h2>
+          <p>
+            This site uses <strong>Umami Analytics</strong> (self-hosted). It is cookieless and
+            privacy-friendly; no consent banner is required.
+          </p>
+          <ul>
+            <li>Does not use cookies</li>
+            <li>Collects no personal information</li>
+            <li>Does not collect IP addresses</li>
+            <li>All data stored in the EU (Germany)</li>
+            <li>No data shared with third parties</li>
+            <li>Compliant with GDPR without consent banners</li>
+          </ul>
+
+          <h2 id="rights">Your rights</h2>
+          <p>Under the GDPR, you have the following rights:</p>
+          <ul>
+            <li><strong>Access (Art. 15):</strong> request a copy of all personal data we hold about you.</li>
+            <li><strong>Rectification (Art. 16):</strong> correct any inaccurate or incomplete data.</li>
+            <li><strong>Erasure (Art. 17):</strong> request deletion of your data ("right to be forgotten").</li>
+            <li><strong>Restriction (Art. 18):</strong> restrict processing of your data in certain circumstances.</li>
+            <li><strong>Portability (Art. 20):</strong> receive your data in a machine-readable format.</li>
+            <li><strong>Object (Art. 21):</strong> object to processing based on legitimate interests or marketing.</li>
+            <li>
+              <strong>Withdraw consent:</strong> where we process data based on your consent, you may
+              withdraw it at any time. This does not affect the lawfulness of processing before withdrawal.
+            </li>
+          </ul>
+          <p>
+            <strong>To exercise your rights:</strong> email <a href={mail}>{SITE.email}</a>. We will respond
+            to your request within 30 days. No fee is required unless the request is manifestly
+            unfounded or excessive.
+          </p>
+          <p>
+            <strong>Supervisory authority:</strong> you have the right to lodge a complaint with a data
+            protection authority if you believe we have violated your rights: Andmekaitse Inspektsioon
+            (Estonian Data Protection Inspectorate), Tatari 39, 10134 Tallinn, Estonia,
+            <a href="https://www.aki.ee" rel="noopener">www.aki.ee</a>.
+          </p>
+
+          <h2 id="terms">Terms of service</h2>
+          <h3>1. Scope</h3>
+          <p>These terms govern your use of this website. Consulting services are governed by individual agreements.</p>
+          <h3>2. Intellectual property</h3>
+          <p>All content is property of {SITE.legalEntity} and protected by copyright. Reproduction requires written consent.</p>
+          <h3>3. Disclaimer</h3>
+          <p>Information is provided for general purposes. We make no warranties regarding accuracy or suitability.</p>
+          <h3>4. Limitation of liability</h3>
+          <p>We shall not be liable for indirect damages arising from use of this website, except where prohibited by law.</p>
+          <h3>5. Governing law</h3>
+          <p>These terms are governed by Estonian law. Disputes shall be resolved in Estonian courts.</p>
+          <h3>6. Amendments</h3>
+          <p>We may update these terms at any time. Continued use constitutes acceptance of changes.</p>
+
+          <h2 id="contact-legal">Questions</h2>
+          <p>For questions about this policy or data protection requests, email <a href={mail}>{SITE.email}</a>.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

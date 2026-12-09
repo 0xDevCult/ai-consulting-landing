@@ -1,0 +1,19 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  heading: string;
+  lead?: string;
+  level?: 1 | 2;
+}
+
+const { id, label, heading, lead, level = 2 } = Astro.props;
+const Heading = level === 1 ? "h1" : "h2";
+---
+
+<header class="stack">
+  <p class="label">{label}</p>
+  <Heading id={`${id}-heading`}>{heading}</Heading>
+  {lead && <p class="lead">{lead}</p>}
+  <slot />
+</header>

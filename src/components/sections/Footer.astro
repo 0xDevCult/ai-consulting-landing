@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import logo from "@/assets/logo.png";
+import { SITE } from "@/config/site";
+import { trackEvent } from "@/lib/analytics";
+
+const year = new Date().getFullYear();
+const resources = (await getCollection("resources", (entry) => !entry.data.draft)).sort(
+  (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime(),
+);
+---
+
+<footer class="site-footer" data-tone="dark">
+  <div class="frame">
+    <div class="stack">
+      <span class="brand">
+        <Image src={logo} alt="" width={32} height={32} densities={[1, 2]} />
+        {SITE.brand}
+      </span>
+      <p>
+        We implement AI SDLC in engineering teams: diagnostics, design, rollout, support and
+        measurement of results.
+      </p>
+      <p class="label">© {year} {SITE.legalEntity}</p>
+    </div>
+    <div class="grid-2">
+      <nav class="stack" aria-label="Resources">
+        <p class="label">Resources</p>
+        <ul class="stack" role="list">
+          {
+            resources.map((entry) => (
+              <li>
+                <a href={`/resources/${entry.id}/`} {...trackEvent("resource_open", { slug: entry.id, location: "footer" })}>
+                  {entry.data.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="stack">
+        <p class="label">Contact</p>
+        <ul class="stack" role="list">
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li>
+            <a href={SITE.bookingUrl} rel="noopener" {...trackEvent("cta_book_call_click", { location: "footer" })}>Book a call</a>
+          </li>
+          <li><a href="/legal/">Legal &amp; Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,56 @@
+---
+import { getCollection } from "astro:content";
+import Flow from "@/components/primitives/Flow.astro";
+import Section from "@/components/primitives/Section.astro";
+import SectionHeader from "@/components/primitives/SectionHeader.astro";
+
+const steps = (await getCollection("steps")).map((entry) => entry.data).sort((a, b) => a.number - b.number);
+const phases = steps.map((step, index) => ({
+  title: step.phase,
+  body: step.timing,
+  kind: index === steps.length - 1 ? ("accent" as const) : ("agent" as const),
+}));
+
+const deliverables = [
+  "Knowledge base and architecture map",
+  "A decision log as a team practice",
+  "Prompt templates for typical tasks",
+  "A code review policy for work with AI",
+  "A quality gate checklist by task type",
+  "An internal factory team: 1–3 people",
+];
+---
+
+<Section id="rollout">
+  <div class="stack" data-gap="lg">
+    <SectionHeader id="rollout" label="Rollout" heading="Five steps: from diagnostics to handing the process to your team" />
+    <Flow label="Rollout phases" items={phases} />
+    <ol class="steps" role="list">
+      {
+        steps.map((step) => (
+          <li>
+            <div class="stack">
+              <span class="number">Step {step.number}</span>
+              <div class="cluster">
+                <span class="tag" data-accent>{step.phase}</span>
+                {step.timing && <span class="tag">{step.timing}</span>}
+              </div>
+              <h3>{step.title}</h3>
+            </div>
+            <div class="stack">
+              {step.body.map((paragraph) => <p>{paragraph}</p>)}
+              {step.note && <p class="callout">{step.note}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="item" data-highlight>
+      <h3>What stays with you</h3>
+      <p>Everything lives in your repository as part of the codebase and keeps working after we leave.</p>
+      <ul class="grid-3 mt-3" role="list">
+        {deliverables.map((deliverable) => <li class="item">{deliverable}</li>)}
+      </ul>
+    </div>
+  </div>
+</Section>

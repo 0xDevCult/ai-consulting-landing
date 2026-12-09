@@ -1,0 +1,72 @@
+@font-face {
+  font-family: "Coconat";
+  src: url("../assets/fonts/Coconat-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --*: initial;
+
+  --color-bg: #fbfaf8;
+  --color-surface: #f1efeb;
+  --color-ink: #0e1116;
+  --color-text: #3a4149;
+  --color-muted: #5b646e;
+  --color-border: #e2dfda;
+  --color-accent: #f47f34;
+  --color-accent-text: #a84a0b;
+  --color-on-dark: #fbfaf8;
+  --color-on-dark-text: #c7ccd1;
+  --color-on-dark-muted: #9aa1a8;
+  --color-border-dark: #2a3038;
+
+  --font-display: "Coconat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --default-font-family: var(--font-sans);
+  --default-mono-font-family: var(--font-mono);
+
+  --text-label: 0.75rem;
+  --text-sm: 0.9375rem;
+  --text-base: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --text-lead: clamp(1.125rem, 1.04rem + 0.4vw, 1.375rem);
+  --text-h3: clamp(1.1875rem, 1.13rem + 0.27vw, 1.3125rem);
+  --text-h2: clamp(1.875rem, 1.48rem + 1.74vw, 2.75rem);
+  --text-h1: clamp(2.375rem, 1.83rem + 2.43vw, 3.75rem);
+
+  --spacing-1: 0.5rem;
+  --spacing-2: 0.75rem;
+  --spacing-3: 1rem;
+  --spacing-4: 1.5rem;
+  --spacing-5: 2.5rem;
+  --spacing-6: 3.5rem;
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+}
+
+@layer tokens {
+  :root {
+    --space-section: clamp(4.5rem, 3.2rem + 5.6vw, 8rem);
+    --space-gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+    --frame: 80rem;
+    --measure: 68ch;
+    --header-height: 4.25rem;
+    --hairline: 1px;
+    --marker: 3px;
+    --focus-width: 2px;
+    --photo: 20rem;
+    --duration: 150ms;
+
+    /* Role colors. Dark sections override these in layouts.css. */
+    --bg: var(--color-bg);
+    --fg: var(--color-text);
+    --fg-muted: var(--color-muted);
+    --heading: var(--color-ink);
+    --line: var(--color-border);
+    --link-hover: var(--color-accent-text);
+  }
+}

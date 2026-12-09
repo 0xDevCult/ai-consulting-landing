@@ -1,0 +1,41 @@
+---
+import ButtonLink from "@/components/primitives/ButtonLink.astro";
+import Section from "@/components/primitives/Section.astro";
+import SectionHeader from "@/components/primitives/SectionHeader.astro";
+import { SITE } from "@/config/site";
+import { trackEvent } from "@/lib/analytics";
+
+const proofPoints = [
+  "A 3-month pilot",
+  "We work with your stack and your codebase",
+  "Results in numbers: DORA metrics before and after",
+  "The process and the knowledge stay in your company",
+];
+---
+
+<Section id="top">
+  <div class="stack" data-gap="lg">
+    <SectionHeader
+      id="top"
+      level={1}
+      label="AI SDLC for engineering teams"
+      heading="Speed up software delivery with AI"
+      lead="In three months we build an AI SDLC with your pilot team. We embed AI agents in your development process, measure how speed and quality change, and prepare the process for rollout to your other teams."
+    />
+    <div class="cluster">
+      <ButtonLink href={SITE.bookingUrl} variant="primary" event={trackEvent("cta_book_call_click", { location: "hero" })}>
+        Discuss an AI SDLC rollout
+      </ButtonLink>
+      <ButtonLink href="/#rollout" variant="secondary" event={trackEvent("section_nav_click", { target: "rollout", placement: "hero" })}>
+        How the rollout works
+      </ButtonLink>
+    </div>
+    <ul class="grid-4" role="list">
+      {proofPoints.map((point) => <li class="item"><strong>{point}</strong></li>)}
+    </ul>
+    <p class="callout">
+      Private, secure and responsible by design: your code and data stay inside your perimeter, and
+      people stay accountable for every decision. <a href="/#trust">How we handle AI risk</a>
+    </p>
+  </div>
+</Section>

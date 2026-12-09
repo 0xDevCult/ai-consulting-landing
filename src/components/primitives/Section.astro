@@ -1,0 +1,14 @@
+---
+interface Props {
+  id: string;
+  tone?: "light" | "dark";
+}
+
+const { id, tone = "light" } = Astro.props;
+---
+
+<section id={id} class="section" data-tone={tone === "dark" ? "dark" : undefined} aria-labelledby={`${id}-heading`}>
+  <div class="frame">
+    <slot />
+  </div>
+</section>
