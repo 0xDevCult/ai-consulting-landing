@@ -1,0 +1,60 @@
+---
+import Section from "@/components/primitives/Section.astro";
+import SectionHeader from "@/components/primitives/SectionHeader.astro";
+
+const layers = [
+  {
+    name: "Quality gates",
+    tag: "ci / review",
+    body: "Routine tasks are checked automatically. Where a mistake is expensive, a person reviews the code.",
+  },
+  {
+    name: "Specifications",
+    tag: "specs",
+    body: "Acceptance criteria are linked to tests, so the agent does not invent requirements.",
+  },
+  {
+    name: "Knowledge base",
+    tag: "docs / adr",
+    body: "The architecture map, contracts and decision log are versioned in git next to the code.",
+  },
+  {
+    name: "Rules and guardrails",
+    tag: "agent rules",
+    body: "Agent instructions for your stack and codebase. A person reviews changes that can affect other parts of the system.",
+  },
+];
+---
+
+<Section id="factory">
+  <div class="split">
+    <SectionHeader
+      id="factory"
+      label="Software Factory architecture"
+      heading="The Software Factory: where your team and agents work together"
+      lead="The specification becomes the main document of a task. Agents write code from the spec. People set the boundaries and accept the result."
+    >
+      <p class="callout">
+        One agent hands its work to a reviewing agent. If the check fails three times in a row, a
+        person takes over the task.
+      </p>
+    </SectionHeader>
+    <div class="stack" data-gap="lg">
+      <ol class="layers" role="list" aria-label="Software Factory layers, top to bottom">
+        {layers.map((layer) => <li>{layer.name} <code>{layer.tag}</code></li>)}
+        <li data-kind="foundation">Your repository <code>git</code></li>
+      </ol>
+      <h3>Four layers over your codebase</h3>
+      <dl class="definitions">
+        {
+          layers.map((layer) => (
+            <div>
+              <dt>{layer.name}</dt>
+              <dd>{layer.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,16 @@
+---
+import type { TrackAttrs } from "@/lib/analytics";
+
+interface Props {
+  href: string;
+  variant: "primary" | "secondary";
+  event?: TrackAttrs;
+}
+
+const { href, variant, event = {} } = Astro.props;
+const external = href.startsWith("http");
+---
+
+<a class="button" data-variant={variant} href={href} rel={external ? "noopener" : undefined} {...event}>
+  <slot />
+</a>

@@ -1,0 +1,16 @@
+---
+import ButtonLink from "@/components/primitives/ButtonLink.astro";
+import Section from "@/components/primitives/Section.astro";
+import SectionHeader from "@/components/primitives/SectionHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page not found" description="The page does not exist." noindex>
+  <Section id="not-found">
+    <SectionHeader id="not-found" level={1} label="404" heading="Page not found" lead="The page you requested does not exist.">
+      <div class="cluster">
+        <ButtonLink href="/" variant="secondary">Back to the home page</ButtonLink>
+      </div>
+    </SectionHeader>
+  </Section>
+</BaseLayout>

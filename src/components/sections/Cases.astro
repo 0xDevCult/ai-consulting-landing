@@ -1,0 +1,49 @@
+---
+import { getCollection } from "astro:content";
+import Flow from "@/components/primitives/Flow.astro";
+import Section from "@/components/primitives/Section.astro";
+import SectionHeader from "@/components/primitives/SectionHeader.astro";
+
+const cases = (await getCollection("cases")).map((entry) => entry.data).sort((a, b) => a.order - b.order);
+---
+
+<Section id="cases" tone="dark">
+  <div class="stack" data-gap="lg">
+    <SectionHeader
+      id="cases"
+      label="Case studies"
+      heading="What a mature process looks like in practice"
+      lead="Clients are anonymized under the terms of our agreements. Below is how the process we built in real teams works."
+    />
+    {
+      cases.map((item) => (
+        <article class="item">
+          <div class="split">
+          <div class="stack">
+            <p class="label">{item.context}</p>
+            <h3>{item.title}</h3>
+            {item.body.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+          <div class="stack" data-gap="lg">
+            <div class="stack">
+              <p class="label">{item.flowLabel}</p>
+              <Flow label={item.flowLabel} items={item.flow} vertical={item.flowVertical} />
+              {item.flowNote && <p class="callout">{item.flowNote}</p>}
+            </div>
+            {item.highlights.length > 0 && (
+              <ul class="grid-2" role="list">
+                {item.highlights.map((highlight) => (
+                  <li class="item">
+                    <h4>{highlight.title}</h4>
+                    <p>{highlight.body}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</Section>

@@ -1,0 +1,19 @@
+- id: denis-pisarev
+  order: 1
+  name: Denis Pisarev
+  role: Technical Founder
+  photo: ../assets/team/denis-pisarev.jpg
+  links:
+    - label: LinkedIn
+      href: https://www.linkedin.com/in/pisarevden
+    - label: GitHub
+      href: https://github.com/TriplEight
+  bio: >-
+    AI consultant and technical lead with over 15 years' experience in software
+    development, architecture and managing engineering organisations — ranging from
+    independently building complex systems to roles as CTO and Technical Director. Has
+    built AI solutions for large clients and scaled mission-critical infrastructure for
+    millions of users worldwide. Experience in agentic AI: agents for business processes
+    and the implementation of AI-native SDLC within development teams. Expertise covers
+    the entire cycle: architecture, engineering processes, organisational change and
+    commercial outcomes.

@@ -1,0 +1,10 @@
+@layer reset, theme, tokens, base, layouts, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(reset);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "./tokens.css";
+@import "./base.css" layer(base);
+@import "./layouts.css" layer(layouts);
+@import "./components.css" layer(components);

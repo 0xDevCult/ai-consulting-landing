@@ -1,0 +1,39 @@
+---
+import { getCollection } from "astro:content";
+import Section from "@/components/primitives/Section.astro";
+import SectionHeader from "@/components/primitives/SectionHeader.astro";
+
+const principles = (await getCollection("principles")).map((entry) => entry.data).sort((a, b) => a.order - b.order);
+---
+
+<Section id="principles">
+  <div class="split">
+    <SectionHeader id="principles" label="How we work" heading="Five operating principles" />
+    <div class="stack" data-gap="lg">
+      <ol class="grid-2" role="list">
+        {
+          principles.map((principle) => (
+            <li class="item">
+              <span class="number">0{principle.order}</span>
+              <h3>{principle.title}</h3>
+              <p>{principle.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="item" data-highlight>
+        <h3>What we do not promise</h3>
+        <ul>
+          <li>
+            Full agent autonomy within a quarter will not happen. The goal of the pilot is a stable
+            process in one team and people who will carry it to other teams.
+          </li>
+          <li>
+            Architecture changes and decisions about team composition are yours to make. We provide
+            the process and the numbers for these decisions.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</Section>

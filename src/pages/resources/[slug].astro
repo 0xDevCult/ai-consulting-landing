@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from "astro:content";
+import ButtonLink from "@/components/primitives/ButtonLink.astro";
+import { SITE } from "@/config/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { trackEvent } from "@/lib/analytics";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("resources", (entry) => !entry.data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description}>
+  <article class="section" aria-labelledby="article-heading">
+    <div class="frame">
+      <div class="stack" data-gap="lg">
+        <header class="stack">
+          <p class="label"><a href="/">Home</a> / Resources</p>
+          <h1 id="article-heading">{entry.data.title}</h1>
+          <p class="lead">{entry.data.description}</p>
+          <p class="label">
+            Published <time datetime={entry.data.publishedAt.toISOString()}>{dateFormat.format(entry.data.publishedAt)}</time>
+          </p>
+        </header>
+        <div class="prose">
+          <Content />
+        </div>
+        <div class="callout stack">
+          <h2>Want this in your team?</h2>
+          <p>We build an AI SDLC with your pilot team in three months and measure the result.</p>
+          <div class="cluster">
+            <ButtonLink href={SITE.bookingUrl} variant="primary" event={trackEvent("cta_book_call_click", { location: "resource" })}>
+              Book a discovery call
+            </ButtonLink>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,48 @@
+---
+import ButtonLink from "@/components/primitives/ButtonLink.astro";
+import Section from "@/components/primitives/Section.astro";
+import SectionHeader from "@/components/primitives/SectionHeader.astro";
+import { SITE } from "@/config/site";
+import { trackEvent } from "@/lib/analytics";
+
+const facts = ["25-minute call, no obligation", "You talk to the founder directly", "NDA on request"];
+const options = [
+  { title: "Diagnostics", body: "2 weeks: architecture, processes, baseline metrics" },
+  { title: "Workshop with your team", body: "Launch on real tasks from your backlog" },
+  { title: "Consultation", body: "Review your situation and decide where to start" },
+];
+---
+
+<Section id="contact" tone="dark">
+  <div class="split">
+    <SectionHeader
+      id="contact"
+      label="Discovery call"
+      heading="Let's start with a conversation about your team"
+      lead="On the first call we look at how your team defines tasks and builds software today, where AI is already in use, and what we can measure. After the call, it is clear which Software Factory to build and which team to start with."
+    >
+      <ul class="stack" role="list">
+        {facts.map((fact) => <li class="label">{fact}</li>)}
+      </ul>
+    </SectionHeader>
+    <div class="stack" data-gap="lg">
+      <h3>Where you can start</h3>
+      <ul class="grid-3" role="list">
+        {
+          options.map((option) => (
+            <li class="item">
+              <strong>{option.title}</strong>
+              <p>{option.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="cluster">
+        <ButtonLink href={SITE.bookingUrl} variant="primary" event={trackEvent("cta_book_call_click", { location: "contact" })}>
+          Book a discovery call
+        </ButtonLink>
+        <p>Or write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+    </div>
+  </div>
+</Section>

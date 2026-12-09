@@ -1,0 +1,61 @@
+---
+import "@/styles/global.css";
+import { PUBLIC_UMAMI_SRC, PUBLIC_UMAMI_WEBSITE_ID } from "astro:env/client";
+import coconatUrl from "@/assets/fonts/Coconat-Regular.woff2?url";
+import Footer from "@/components/sections/Footer.astro";
+import Header from "@/components/sections/Header.astro";
+import { SITE } from "@/config/site";
+import { getUmamiConfig } from "@/lib/analytics";
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title, description = SITE.description, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} — ${SITE.brand}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const umami = getUmamiConfig(PUBLIC_UMAMI_SRC, PUBLIC_UMAMI_WEBSITE_ID);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="preload" href={coconatUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.brand} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={SITE.ogDescription} />
+    <meta property="og:url" content={canonical} />
+    {SITE.ogImage && <meta property="og:image" content={new URL(SITE.ogImage, Astro.site).href} />}
+    <meta name="twitter:card" content={SITE.ogImage ? "summary_large_image" : "summary"} />
+    {
+      umami && (
+        <script
+          is:inline
+          defer
+          src={umami.src}
+          data-website-id={umami.websiteId}
+          data-domains={new URL(SITE.url).hostname}
+          data-do-not-track="true"
+        />
+      )
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

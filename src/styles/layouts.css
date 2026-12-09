@@ -1,0 +1,73 @@
+.frame {
+  max-width: var(--frame);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+  border-inline: var(--hairline) solid var(--line);
+}
+
+.section > .frame {
+  padding-block: var(--space-section);
+}
+
+.section:not([data-tone="dark"]) + .section:not([data-tone="dark"]) > .frame {
+  border-top: var(--hairline) solid var(--line);
+}
+
+[data-tone="dark"] {
+  --bg: var(--color-ink);
+  --fg: var(--color-on-dark-text);
+  --fg-muted: var(--color-on-dark-muted);
+  --heading: var(--color-on-dark);
+  --line: var(--color-border-dark);
+  --link-hover: var(--color-accent);
+
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.split {
+  display: grid;
+  gap: var(--spacing-5);
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  .split {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--spacing-6);
+  }
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.stack[data-gap="lg"] {
+  gap: var(--spacing-5);
+}
+
+.grid-2,
+.grid-3,
+.grid-4 {
+  display: grid;
+  gap: var(--spacing-5) var(--spacing-4);
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

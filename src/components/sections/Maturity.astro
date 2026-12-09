@@ -1,0 +1,77 @@
+---
+import Section from "@/components/primitives/Section.astro";
+import SectionHeader from "@/components/primitives/SectionHeader.astro";
+
+const levels = [
+  {
+    level: 1,
+    name: "AI assistant",
+    outcome: "Developers work faster",
+    title: "AI helps the developer",
+    body: "Developers use Cursor, Claude Code and other tools for code, tests and one-off tasks. Individual people work faster.",
+  },
+  {
+    level: 2,
+    name: "Agentic development",
+    outcome: "The agent writes the code",
+    title: "The developer manages agents",
+    body: "The agent receives a task with context and makes most of the change itself. The developer defines the task and accepts the result, and writes less code by hand.",
+  },
+  {
+    level: 3,
+    name: "AI SDLC",
+    outcome: "The team works faster",
+    title: "Agents work across the whole cycle",
+    body: "Specs, specialized agents and quality gates form one process from requirement to production. People review the work at checkpoints. The full path of a task to release gets faster.",
+    pilotTarget: true,
+  },
+  {
+    level: 4,
+    name: "AI across the company",
+    outcome: "A shared engineering foundation",
+    title: "One process for the whole engineering organization",
+    body: "Teams work on shared infrastructure: shared knowledge, rules, agents, checks and metrics. A new team starts in a ready process from day one.",
+  },
+];
+---
+
+<Section id="maturity">
+  <div class="stack" data-gap="lg">
+    <div class="split">
+      <SectionHeader id="maturity" label="Maturity model" heading="Four levels. Most teams are at level one." />
+      <div class="stack">
+        <p>
+          The path always starts with a developer's personal tools. The next step is where teams
+          usually get stuck. To move from level one to level three, you have to change how your
+          company defines and accepts work. A more powerful agent does not replace that.
+        </p>
+        <p>
+          In diagnostics we find out where you are now and which transition pays off this year.
+          Skipping a level does not work.
+        </p>
+      </div>
+    </div>
+    <ol class="stairs" role="list" aria-label="Maturity levels overview">
+      {
+        levels.map((level) => (
+          <li data-highlight={level.pilotTarget ? "" : undefined}>
+            <span class="label">Level {level.level}</span>
+            <strong>{level.outcome}</strong>
+            {level.pilotTarget && <span class="tag" data-accent>Pilot target</span>}
+          </li>
+        ))
+      }
+    </ol>
+    <ol class="grid-4" role="list">
+      {
+        levels.map((level) => (
+          <li class="item" data-highlight={level.pilotTarget ? "" : undefined}>
+            <span class="label">Level {level.level}. {level.name}</span>
+            <h3>{level.title}</h3>
+            <p>{level.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Section>

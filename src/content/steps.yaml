@@ -1,0 +1,60 @@
+- id: diagnostics
+  number: 1
+  phase: Diagnostics
+  timing: 2 weeks
+  title: We study how your development works
+  body:
+    - >-
+      Our agent scans your repositories, and an architect reviews your architecture and
+      processes. We look at where tasks are defined: in a Jira you cannot drop, or in
+      markdown specs directly in the repository.
+  note: >-
+    We record baseline metrics, so that after three months we can compare the result in
+    numbers.
+- id: factory-v1
+  number: 2
+  phase: Factory v1
+  timing: 2 weeks
+  title: We build the first version of your Software Factory
+  body:
+    - Rules, knowledge base, specifications and quality gates for your stack.
+  note: >-
+    The factory itself takes a few days to build. The rest of the time goes into agreeing
+    on roles: who on the team owns the factory from then on.
+- id: workshop
+  number: 3
+  phase: Workshop
+  title: Launch
+  body:
+    - >-
+      The pilot team runs two or three real tasks from its backlog through the full cycle:
+      spec, code from the agent, review, deployment. After the workshop, the team works
+      only in the new process.
+  note: >-
+    So that the team is not afraid to experiment, we switch off defect KPIs for the pilot.
+    If speed drops, it drops for less than a week.
+- id: accompaniment
+  number: 4
+  phase: Accompaniment
+  timing: 2–3 months
+  title: We support your team
+  body:
+    - >-
+      The architect is available in chat. Git shows where the agent worked and where a
+      person corrected the code by hand. We analyze each such case and change the factory
+      rules to match. Once a week, the team links defects to specs.
+  note: >-
+    If people keep fixing code by hand, the error repeats in the next task. Fix the rules
+    and checks that caused it.
+- id: handoff
+  number: 5
+  phase: Handoff
+  timing: Review
+  title: We show the result and hand over the process
+  body:
+    - >-
+      After three months we compare DORA metrics and AI metrics with the baseline: what
+      share of decisions agents make, and how these decisions affect quality.
+    - >-
+      Your own people launch the next team: 1–3 employees whom we train from day one as
+      the internal factory team. The new team starts with a ready Software Factory.

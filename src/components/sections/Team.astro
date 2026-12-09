@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import Section from "@/components/primitives/Section.astro";
+import SectionHeader from "@/components/primitives/SectionHeader.astro";
+
+const team = (await getCollection("team")).map((entry) => entry.data).sort((a, b) => a.order - b.order);
+---
+
+<Section id="team">
+  <div class="split">
+    <SectionHeader id="team" label="Team" heading="You work directly with the founder" />
+    <ul class="stack" data-gap="lg" role="list">
+      {
+        team.map((person) => (
+          <li class="item">
+            <Image class="photo" src={person.photo} alt={person.name} width={320} height={320} />
+            <h3>{person.name}</h3>
+            <p class="label">{person.role}</p>
+            <p>{person.bio}</p>
+            {person.links.length > 0 && (
+              <p class="cluster">
+                {person.links.map((link) => (
+                  <a href={link.href} rel="noopener">
+                    {link.label}
+                  </a>
+                ))}
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>

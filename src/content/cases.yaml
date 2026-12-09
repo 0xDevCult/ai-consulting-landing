@@ -1,0 +1,64 @@
+- id: agent-chain
+  order: 1
+  context: Large enterprise, existing system
+  title: An agent chain with an orchestrator
+  body:
+    - >-
+      The team already worked confidently with agents on individual tasks. It moved to a
+      chain of agents that hand the task to each other: the Planner creates a branch and a
+      merge request and updates the specs, the Coder writes the code, and the Reviewer
+      checks the code and CI.
+  flowLabel: Agent chain with human checkpoints
+  flow:
+    - { title: Planner, kind: agent }
+    - { title: Human check, kind: human }
+    - { title: Coder, kind: agent }
+    - { title: Reviewer, kind: agent }
+    - { title: Human check, kind: human }
+  flowNote: >-
+    Return to the agent goes through comments in the merge request. The task state is a
+    merge request label in GitLab.
+  highlights:
+    - title: A closed perimeter as a security requirement
+      body: >-
+        A single LLM gateway: all requests to providers go through it and are logged, keys
+        are isolated, teams have token budgets, and the model is chosen by security
+        requirements and price. A model on the company's own servers handles sensitive
+        tasks.
+    - title: No vendor lock-in
+      body: Changing the model does not require changes to the agents' code.
+- id: shared-harness
+  order: 2
+  context: Product development, new products
+  title: A shared harness across several products
+  body:
+    - >-
+      A team of eight people runs several products at the same time on a shared corporate
+      harness. Agents run the quality checks: one model writes the code, another model
+      reviews it. The rule "authors do not review their own code" applies to agents too.
+  flowLabel: How a bug becomes a rule
+  flowVertical: true
+  flow:
+    - title: Bug found by the reviewer agent
+      body: >-
+        The base tests are green, but totals in the summary report do not match for some
+        clients.
+      kind: agent
+    - title: Analysis on data
+      body: >-
+        We do not fix on the first guess. We look at the specific records where the totals
+        differ.
+      kind: agent
+    - title: Root cause
+      body: >-
+        Aggregation used server UTC instead of the client's local date: a deal at 23:40
+        moved to the next day.
+      kind: agent
+    - title: Rule in the harness
+      body: A "symptom / cause / check" rule and a new check in review.
+      kind: agent
+    - title: Next product
+      body: The agent applies the rule from the first task.
+      kind: accent
+  flowNote: >-
+    The defect is fixed in the harness, and the rule applies to every following task.
