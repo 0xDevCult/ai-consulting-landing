@@ -98,9 +98,9 @@ Sections 2–10 use `.split` at `lg` (header left, content right) unless stated.
   3. `Agents follow the same rules as people` — `No agent reviews its own code. Changes that affect other teams go to a human architecture review.`
   4. `People stay accountable` — `People set the boundaries, accept the result and own every decision. Git shows which change came from an agent and which from a person.`
   5. `Agents work in a sandbox with least privilege` — `Agents run in isolated environments. They get only the tools and repositories that the task needs, and they never get production credentials. Text from issues, web pages or documents cannot widen their permissions.`
-  6. `Your data does not train models` — `We use only provider contracts with no training on your data and limited data retention. The gateway removes secrets and personal data before a request leaves your perimeter.`
+  6. `Your data does not train models` — `We use only provider contracts that exclude training on your data and limit data retention. The gateway masks the secrets and personal data that it detects before a request leaves your perimeter.`
   7. `Dependencies that agents add are checked` — `Each new package that an agent adds is pinned, scanned for known vulnerabilities and checked for its license. Secret scanning runs before each commit.`
-  8. `An EU company under GDPR` — `Developer Culture OÜ is an EU company. We work under GDPR and sign a DPA on request.`
+  8. `An EU company under GDPR` — `Developer Culture OÜ is an EU company. We work under GDPR and sign a DPA and an NDA on request.`
 
 ### 2.6 Rollout (data: `steps.yaml`)
 
