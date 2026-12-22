@@ -8,7 +8,7 @@ Each value lives in one code location. The "Location" column names it.
 | ID | Decision | Location |
 |----|----------|----------|
 | D-01 | Brand: `DevCult`. Legal entity: `Developer Culture OÜ`. | `src/config/site.ts` |
-| D-02 | Staging URL: `https://staging.devcult.io`. Production later: `https://devcult.io`. Staging blocks crawlers with `robots.txt`. | `src/config/site.ts`, `public/robots.txt` |
+| D-02 | Production URL: `https://devcult.io`. `robots.txt` allows crawlers and names the sitemap. The staging subdomain is retired. | `src/config/site.ts`, `public/robots.txt` |
 | D-03 | Booking: `https://cal.com/tripleight/25min` (25-minute call). | `src/config/site.ts` |
 | D-04 | Contact email: `hi@devcult.io`. The legal page also uses it. | `src/config/site.ts` |
 | D-05 | Team: Denis Pisarev, "Technical Founder", with photo, LinkedIn and GitHub links. | `src/content/team.yaml` |
@@ -18,14 +18,13 @@ Each value lives in one code location. The "Location" column names it.
 | D-09 | Third-party product names may appear in copy. | — |
 | D-10 | Section 4 is "Software Factory architecture". Landing copy uses "Software Factory" for the earlier "Harness". | `03` |
 | D-11 | AI privacy, security and ethics is a secondary value: one hero line and one section. | `03` §2.5 |
-| D-12 | Staging ships the landing page, one article (`/resources/ai-sdlc/`) and the legal page. | `03` |
+| D-12 | The first release ships the landing page, one article (`/resources/ai-sdlc/`) and the legal page. | `03` |
 | D-13 | Legal page (`/legal/`): copied from the old DevCult site. Changes: contact email is `hi@devcult.io`; the "contact form" item now describes email and Cal.com booking; Cal.com is listed as a third-party service. | `src/pages/legal.astro` |
 
 ## Open
 
 | ID | Item | Owner | Blocks |
 |----|------|-------|--------|
-| OQ-05 | TODO after the staging deploy: make the Open Graph image (1200×630) from the approved design. Path `public/og-index.png`, then set `SITE.ogImage`. | Agent | Production |
 | OQ-06 | Legal review of the copied legal page (Cal.com entry, email change). | Human | Production |
 
 ## Backlog (low priority)
@@ -38,7 +37,7 @@ Internal links between articles are added when both articles exist.
 
 | # | Slug | English title (working) | Words | Status |
 |---|------|-------------------------|-------|--------|
-| 1 | `ai-sdlc` | AI SDLC: how to embed AI agents across the whole development cycle | 1,383 | Translated, on staging, review pending |
+| 1 | `ai-sdlc` | AI SDLC: how to embed AI agents across the whole development cycle | 1,383 | Published, review pending |
 | 2 | `vnedrenie-ii-v-razrabotku` → `ai-adoption-plan` | AI adoption in software development: a 3-month step-by-step plan | 3,502 | To do |
 | 3 | `ai-pilot-templates` | Templates for an AI pilot: baseline script, AI policy, spec | 1,962 | To do |
 | 4 | `harness-engineering` | Harness engineering: what it is and how to build an environment for AI agents | 1,266 | To do |
@@ -63,10 +62,8 @@ Add each item when its trigger happens, not before.
 |------|----------|
 | `/resources/` index page and a "Resources" nav link | 3 or more articles are published. |
 | MDX (`@astrojs/mdx`) | An article needs a component (for example an interactive checklist or a copy button). |
-| JSON-LD (`Organization`, `Article`) | Before production, with the production URL. |
 | Mobile navigation menu (`<details>`, no JavaScript) | The landing page gets more sections, or analytics shows mobile users look for navigation. |
 | Stylelint | The CSS grows past the four current files, or `lint-source.mjs` misses a real defect. |
 | External link checker | Articles with external links are published (internal links are already checked by `check-dist.mjs`). |
 | Unit tests (`node --test`) | `src/lib/` gets logic beyond `trackEvent` and `getUmamiConfig`. |
-| Release gate (`check:release`: no placeholders, production URL, OG image set) | The production switch. |
 | RSS feed | 3 or more articles are published. |

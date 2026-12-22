@@ -9,10 +9,20 @@ import Problem from "@/components/sections/Problem.astro";
 import Rollout from "@/components/sections/Rollout.astro";
 import Team from "@/components/sections/Team.astro";
 import Trust from "@/components/sections/Trust.astro";
+import { SITE } from "@/config/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const organization = {
+  "@type": "Organization",
+  name: SITE.brand,
+  legalName: SITE.legalEntity,
+  url: new URL("/", SITE.url).href,
+  logo: new URL("/favicon.png", SITE.url).href,
+  email: SITE.email,
+};
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={organization}>
   <Hero />
   <Problem />
   <Maturity />

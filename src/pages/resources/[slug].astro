@@ -13,9 +13,21 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
+const publisher = { "@type": "Organization", name: SITE.brand, url: new URL("/", SITE.url).href };
+const article = {
+  "@type": "Article",
+  headline: entry.data.title,
+  description: entry.data.description,
+  datePublished: entry.data.publishedAt.toISOString(),
+  dateModified: (entry.data.updatedAt ?? entry.data.publishedAt).toISOString(),
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  image: new URL(SITE.ogImage, SITE.url).href,
+  author: publisher,
+  publisher,
+};
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description}>
+<BaseLayout title={entry.data.title} description={entry.data.description} jsonLd={article}>
   <article class="section" aria-labelledby="article-heading">
     <div class="frame">
       <div class="stack" data-gap="lg">

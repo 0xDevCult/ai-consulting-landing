@@ -5,8 +5,7 @@
       "url": ["/", "/resources/ai-sdlc/", "/legal/"],
       "numberOfRuns": 3,
       "settings": {
-        "chromeFlags": "--headless=new --no-sandbox",
-        "skipAudits": ["is-crawlable"]
+        "chromeFlags": "--headless=new --no-sandbox"
       }
     },
     "assert": {

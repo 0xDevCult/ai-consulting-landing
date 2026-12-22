@@ -54,11 +54,11 @@ playwright.config.ts, lighthouserc.json, .pre-commit-config.yaml
 export const SITE = {
   brand: "DevCult",
   legalEntity: "Developer Culture OÜ",
-  url: "https://staging.devcult.io",
+  url: "https://devcult.io",
   title: "DevCult — AI SDLC for engineering teams",
   description: "…",               // 03 §1
   ogDescription: "…",             // 03 §1
-  ogImage: null as string | null, // OQ-05
+  ogImage: "/og-index.png",       // 1200×630
   email: "hi@devcult.io",
   bookingUrl: "https://cal.com/tripleight/25min",
 } as const;
@@ -66,10 +66,9 @@ export const SITE = {
 
 `astro.config.ts` sets `site: SITE.url`, `output: "static"`, `trailingSlash: "always"`,
 `integrations: [sitemap()]`, `vite.plugins: [tailwindcss()]`, and the env schema in 04.
-`public/robots.txt` (`Disallow: /`) holds the staging value. The custom domain is set in the
-repository Pages settings (GitHub ignores a `CNAME` file for Actions deployments). The
-production switch changes `SITE.url`, `public/robots.txt`, the Pages domain and the
-Lighthouse `skipAudits` entry in one change.
+`public/robots.txt` allows all crawlers and names `https://devcult.io/sitemap-index.xml`. The
+custom domain is set in the repository Pages settings (GitHub ignores a `CNAME` file for
+Actions deployments).
 
 ## 4. Content collections — `src/content.config.ts`
 
@@ -97,13 +96,15 @@ extra code.
 
 ## 5. `BaseLayout.astro`
 
-Props: `title?: string`, `description?: string`, `noindex?: boolean`.
+Props: `title?: string`, `description?: string`, `noindex?: boolean`,
+`jsonLd?: Record<string, unknown>`.
 
 `<head>` contains: charset, viewport, `<title>` (`title ? \`${title} — DevCult\` : SITE.title`),
 meta description, canonical (`new URL(Astro.url.pathname, Astro.site)`), `robots noindex`
 when `noindex` (404 only), font preload for Coconat, the global CSS import,
 `favicon.png`, Open Graph (`og:site_name`, `og:title`, `og:description` =
-`SITE.ogDescription`, `og:url`, `og:type=website`; `og:image` + `twitter:card=summary_large_image`
-only when `SITE.ogImage` is set), and last the Umami tag (04).
+`SITE.ogDescription`, `og:url`, `og:type=website`, `og:image` (1200×630) and `twitter:card=summary_large_image`),
+JSON-LD when `jsonLd` is set (`Organization` on `/`, `Article` on each resource; `<` is escaped),
+and last the Umami tag (04).
 
 `<body>`: skip link → `Header` → `<main id="main">` → `Footer`.
