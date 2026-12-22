@@ -13,11 +13,6 @@
 
 `npm run verify` runs them in this order and stops at the first failure.
 
-Staging blocks crawlers with `public/robots.txt` (`Disallow: /`). Lighthouse reports this
-as the failing `is-crawlable` audit, so `lighthouserc.json` skips that one audit
-(`skipAudits: ["is-crawlable"]`). Staging-only exception: the production switch
-(02 §3) removes the skip in the same commit.
-
 ## 2. Gate content
 
 **`lint-source.mjs`** (Node built-ins only) scans `src/**/*.{astro,ts,css,yaml}`:
@@ -35,10 +30,14 @@ as the failing `is-crawlable` audit, so `lighthouserc.json` skips that one audit
 | `parent-import` | `from "../` or `from '../` | `.astro`, `.ts` |
 
 **`check-dist.mjs`** checks every `dist/**/*.html`:
-- No `.js` file in `dist/`. Every `<script>` has `data-website-id` (Umami).
+- No `.js` file in `dist/`. Every `<script>` has `data-website-id` (Umami) or is
+  `type="application/ld+json"`. Each JSON-LD block parses and has `@context` and `@type`.
 - One `<title>`, one meta description, one canonical, `lang="en"`, one `<h1>`.
 - Every internal `href` resolves to a file in `dist/`, and every `#id` target exists.
 - Every link to `SITE.bookingUrl` has `data-umami-event="cta_book_call_click"`.
+- Release checks: canonical, `og:url` and `og:image` are on the `SITE.url` origin; every page
+  has `og:image`, and the file exists; no `TODO`, `TBD`, `FIXME`, `lorem ipsum` or `staging.`
+  text; `robots.txt` does not block all crawlers and names the sitemap on `SITE.url`.
 
 **Playwright** (`tests/e2e/`): every route loads, 0 console errors or warnings, no
 horizontal overflow at 360px and 1280px, the counts in 03 §5, axe
