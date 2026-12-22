@@ -196,6 +196,8 @@
   align-items: center;
   justify-content: center;
   color: var(--color-accent);
+  font-size: var(--text-h2);
+  line-height: 1;
 }
 
 .flow-arrow-row {

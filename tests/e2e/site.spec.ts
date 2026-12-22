@@ -38,14 +38,14 @@ test("home page renders all sections in order without console problems", async (
 
 test("content counts match the spec", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#problem .grid-2 > li")).toHaveCount(4);
+  await expect(page.locator("#problem .grid-2 > li")).toHaveCount(5);
   await expect(page.locator("#maturity .stairs > li")).toHaveCount(4);
   await expect(page.locator("#maturity .grid-4 > li")).toHaveCount(4);
   await expect(page.getByText("Pilot target", { exact: true })).toHaveCount(1);
   await expect(page.locator("#factory .layers > li")).toHaveCount(5);
-  await expect(page.locator("#trust .grid-2 > li")).toHaveCount(4);
+  await expect(page.locator("#trust .grid-2 > li")).toHaveCount(8);
   await expect(page.locator("#rollout .steps > li")).toHaveCount(5);
-  await expect(page.locator("#rollout .grid-3 > li")).toHaveCount(6);
+  await expect(page.locator("#rollout .grid-3 > li")).toHaveCount(9);
   await expect(page.locator("#cases article")).toHaveCount(2);
   await expect(page.locator("#principles ol.grid-2 > li")).toHaveCount(5);
   await expect(page.locator("#principles ul:not([role]) > li")).toHaveCount(2);

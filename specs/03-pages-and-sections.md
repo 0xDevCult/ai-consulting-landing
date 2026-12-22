@@ -43,7 +43,7 @@ Sections 2–10 use `.split` at `lg` (header left, content right) unless stated.
 - H1: `Speed up software delivery with AI`
 - Lead: `In three months we build an AI SDLC with your pilot team. We embed AI agents in your development process, measure how speed and quality change, and prepare the process for rollout to your other teams.`
 - Primary CTA: `Discuss an AI SDLC rollout` → `SITE.bookingUrl`. Secondary CTA: `How the rollout works` → `#rollout`.
-- Proof points (`.grid-4`, each an `.item`): `A 3-month pilot` · `We work with your stack and your codebase` · `Results in numbers: DORA metrics before and after` · `The process and the knowledge stay in your company`.
+- Proof points (`.grid-4`, each an `.item`): `Every agent change is tested, reviewed and traceable in git` · `We work with your stack and your codebase` · `Results in numbers: DORA metrics before and after` · `The process and the knowledge stay in your company`.
 - Secondary value line (`.callout`, below the proof points): `Private, secure and responsible by design: your code and data stay inside your perimeter, and people stay accountable for every decision.` with a link `How we handle AI risk` → `#trust`.
 
 ### 2.2 Problem (dark)
@@ -56,6 +56,7 @@ Sections 2–10 use `.split` at `lg` (header left, content right) unless stated.
   2. `The bottleneck moves downstream` — `Code gets written faster, but task definition, review, testing, fixes, approvals and deployment take more and more time.`
   3. `Agents lack engineering context` — `Requirements live in Jira, knowledge lives in Confluence and in developers' heads, and architecture rules live in code review history. The agent cannot reach this knowledge.`
   4. `The result is hard to measure` — `There is more code and there are more pull requests. But it is unclear whether tasks reach release faster, whether the team ships more, or whether rework has grown.`
+  5. `Shadow AI` — `Developers paste code and customer data into tools that nobody approved. The company does not know what left its perimeter.`
 - Closing (`.callout`): `To make the whole team faster, faster coding is not enough. You have to rebuild the full path of a task, from requirement to production.`
 
 ### 2.3 Maturity
@@ -82,9 +83,9 @@ Sections 2–10 use `.split` at `lg` (header left, content right) unless stated.
 - Diagram (`.layers`, top to bottom): `Quality gates` `ci / review` · `Specifications` `specs` · `Knowledge base` `docs / adr` · `Rules and guardrails` `agent rules` · foundation `Your repository` `git`.
 - H3 `Four layers over your codebase`, then a `<dl>`:
   - `Quality gates` — `Routine tasks are checked automatically. Where a mistake is expensive, a person reviews the code.`
-  - `Specifications` — `Acceptance criteria are linked to tests, so the agent does not invent requirements.`
+  - `Specifications` — `Acceptance criteria become tests before the agent writes code. A task is done only when CI proves it.`
   - `Knowledge base` — `The architecture map, contracts and decision log are versioned in git next to the code.`
-  - `Rules and guardrails` — `Agent instructions for your stack and codebase. A person reviews changes that can affect other parts of the system.`
+  - `Rules and guardrails` — `Agent instructions for your stack and codebase. A person reviews changes that can affect other parts of the system. Agent rules are versioned and tested: before a rule change goes live, it runs on a set of past tasks, so that the agents do not get worse.`
 
 ### 2.5 Trust — AI privacy, security and ethics (dark)
 
@@ -96,6 +97,10 @@ Sections 2–10 use `.split` at `lg` (header left, content right) unless stated.
   2. `Every model request is logged` — `The gateway logs all requests to model providers, isolates API keys and enforces token budgets per team.`
   3. `Agents follow the same rules as people` — `No agent reviews its own code. Changes that affect other teams go to a human architecture review.`
   4. `People stay accountable` — `People set the boundaries, accept the result and own every decision. Git shows which change came from an agent and which from a person.`
+  5. `Agents work in a sandbox with least privilege` — `Agents run in isolated environments. They get only the tools and repositories that the task needs, and they never get production credentials. Text from issues, web pages or documents cannot widen their permissions.`
+  6. `Your data does not train models` — `We use only provider contracts with no training on your data and limited data retention. The gateway removes secrets and personal data before a request leaves your perimeter.`
+  7. `Dependencies that agents add are checked` — `Each new package that an agent adds is pinned, scanned for known vulnerabilities and checked for its license. Secret scanning runs before each commit.`
+  8. `An EU company under GDPR` — `Developer Culture OÜ is an EU company. We work under GDPR and sign a DPA on request.`
 
 ### 2.6 Rollout (data: `steps.yaml`)
 
@@ -112,7 +117,7 @@ Sections 2–10 use `.split` at `lg` (header left, content right) unless stated.
   title: We study how your development works
   body:
     - "Our agent scans your repositories, and an architect reviews your architecture and processes. We look at where tasks are defined: in a Jira you cannot drop, or in markdown specs directly in the repository."
-  note: We record baseline metrics, so that after three months we can compare the result in numbers.
+  note: We agree on the target metrics and how to measure them before the pilot starts. We record baseline metrics, and after three months you get a written report with the before and after numbers.
 - id: factory-v1
   number: 2
   phase: Factory v1
@@ -127,7 +132,7 @@ Sections 2–10 use `.split` at `lg` (header left, content right) unless stated.
   title: Launch
   body:
     - "The pilot team runs two or three real tasks from its backlog through the full cycle: spec, code from the agent, review, deployment. After the workshop, the team works only in the new process."
-  note: So that the team is not afraid to experiment, we switch off defect KPIs for the pilot. If speed drops, it drops for less than a week.
+  note: So that the team is not afraid to experiment, pilot tasks do not count toward individual defect KPIs. All quality gates stay on. If speed drops, it drops for less than a week.
 - id: accompaniment
   number: 4
   phase: Accompaniment
@@ -146,7 +151,7 @@ Sections 2–10 use `.split` at `lg` (header left, content right) unless stated.
     - "Your own people launch the next team: 1–3 employees whom we train from day one as the internal factory team. The new team starts with a ready Software Factory."
 ```
 
-- Deliverables panel (`.item data-highlight`): H3 `What stays with you`, text `Everything lives in your repository as part of the codebase and keeps working after we leave.`, list: `Knowledge base and architecture map` · `A decision log as a team practice` · `Prompt templates for typical tasks` · `A code review policy for work with AI` · `A quality gate checklist by task type` · `An internal factory team: 1–3 people`.
+- Deliverables panel (`.item data-highlight`): H3 `What stays with you`, text `Everything lives in your repository as part of the codebase and keeps working after we leave.`, list: `Knowledge base and architecture map` · `A decision log as a team practice` · `Prompt templates for typical tasks` · `A code review policy for work with AI` · `A quality gate checklist by task type` · `An internal factory team: 1–3 people` · `An AI usage policy: approved models, data classes and tools` · `An audit trail of agent changes` · `An evaluation set for your agent rules`.
 
 ### 2.7 Cases (dark, data: `cases.yaml`)
 
@@ -161,7 +166,7 @@ Sections 2–10 use `.split` at `lg` (header left, content right) unless stated.
   context: Large enterprise, existing system
   title: An agent chain with an orchestrator
   body:
-    - "The team already worked confidently with agents on individual tasks. It moved to a chain of agents that hand the task to each other: the Planner creates a branch and a merge request and updates the specs, the Coder writes the code, and the Reviewer checks the code and CI."
+    - "The team already worked confidently with agents on individual tasks. It moved to a chain of agents that hand the task to each other: the Planner creates a branch and a pull request and updates the specs, the Coder writes the code, and the Reviewer checks the code and CI."
   flowLabel: Agent chain with human checkpoints
   flow:
     - { title: Planner, kind: agent }
@@ -169,7 +174,7 @@ Sections 2–10 use `.split` at `lg` (header left, content right) unless stated.
     - { title: Coder, kind: agent }
     - { title: Reviewer, kind: agent }
     - { title: Human check, kind: human }
-  flowNote: Return to the agent goes through comments in the merge request. The task state is a merge request label in GitLab.
+  flowNote: Return to the agent goes through comments in the pull request. The task state is a pull request label in GitHub.
   highlights:
     - title: A closed perimeter as a security requirement
       body: "A single LLM gateway: all requests to providers go through it and are logged, keys are isolated, teams have token budgets, and the model is chosen by security requirements and price. A model on the company's own servers handles sensitive tasks."
@@ -201,15 +206,15 @@ The bug-to-rule flow is vertical at all widths (`Flow` prop `vertical`).
 
 ```yaml
 - { id: team-builds, order: 1, title: The team builds the factory itself, body: "We have no ready-made, out-of-the-box solution. Your team builds the agents and rules for its stack and codebase together with us. What a team builds itself, it later maintains." }
-- { id: everything-stays, order: 2, title: Everything stays with you, body: "The knowledge base, decision log, prompt templates and policies live in your repository as part of the codebase and keep working after we leave." }
+- { id: everything-stays, order: 2, title: Everything stays with you, body: "The knowledge base, decision log, prompt templates and policies live in your repository as part of the codebase and keep working after we leave. We care about your experience, because we hope you will recommend us to your friends and partners." }
 - { id: review-by-impact, order: 3, title: Review scaled to impact, body: "Tasks that touch one module go through automated checks. For tasks that affect other teams, the agent itself sends the change to architecture review." }
 - { id: edit-instructions, order: 4, title: Developers edit the instructions, body: "The main change for a developer: they edit the instructions for agents, and the code comes out of them. Fixing agent code by hand is like patching a binary after the compiler." }
-- { id: smaller-teams, order: 5, title: Teams get smaller, body: "After adoption, a team of six does the same work with two or three people: agents take over testing and part of the engineering work. Departments that would never get developers assigned get one person who builds tools for them with agents on the ready factory." }
+- { id: focused-teams, order: 5, title: Teams focus on what matters, body: "Agents take over the repetitive work: routine tests, boilerplate and status updates. The same team ships more with less burnout and spends its attention on design, product decisions and the hard problems. Departments that never had developer time get tools that one engineer builds with agents on the ready factory." }
 ```
 
 - Non-promises (`.item`, H3 `What we do not promise`, plain `<ul>`):
   `Full agent autonomy within a quarter will not happen. The goal of the pilot is a stable process in one team and people who will carry it to other teams.` ·
-  `Architecture changes and decisions about team composition are yours to make. We provide the process and the numbers for these decisions.`
+  `Architecture and product decisions stay with you. We provide the process and the numbers.`
 
 ### 2.9 Team (data: `team.yaml`)
 
@@ -271,6 +276,6 @@ H1 `Page not found`, text `The page you requested does not exist.`, secondary bu
 ## 5. Acceptance (G-E2E)
 
 - The 10 section ids exist in the order of §2, each with exactly one `h2` (hero: one `h1`).
-- Counts: 4 problem items, 4 levels in the diagram and 4 in the breakdown, 1 `Pilot target`, 5 factory layers, 4 trust items, 5 steps, 6 deliverables, 2 cases, 5 principles, 2 non-promises, 1 team member with a loaded photo.
+- Counts: 5 problem items, 4 levels in the diagram and 4 in the breakdown, 1 `Pilot target`, 5 factory layers, 8 trust items, 5 steps, 9 deliverables, 2 cases, 5 principles, 2 non-promises, 1 team member with a loaded photo.
 - Every booking link has `href === SITE.bookingUrl`.
 - No horizontal overflow at 360px and 1280px.

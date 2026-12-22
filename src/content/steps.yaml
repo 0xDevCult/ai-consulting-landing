@@ -9,8 +9,9 @@
       processes. We look at where tasks are defined: in a Jira you cannot drop, or in
       markdown specs directly in the repository.
   note: >-
-    We record baseline metrics, so that after three months we can compare the result in
-    numbers.
+    We agree on the target metrics and how to measure them before the pilot starts. We
+    record baseline metrics, and after three months you get a written report with the
+    before and after numbers.
 - id: factory-v1
   number: 2
   phase: Factory v1
@@ -31,7 +32,8 @@
       spec, code from the agent, review, deployment. After the workshop, the team works
       only in the new process.
   note: >-
-    So that the team is not afraid to experiment, we switch off defect KPIs for the pilot.
+    So that the team is not afraid to experiment, pilot tasks do not count toward
+    individual defect KPIs. All quality gates stay on.
     If speed drops, it drops for less than a week.
 - id: accompaniment
   number: 4
