@@ -6,7 +6,7 @@
     - >-
       The team already worked confidently with agents on individual tasks. It moved to a
       chain of agents that hand the task to each other: the Planner creates a branch and a
-      merge request and updates the specs, the Coder writes the code, and the Reviewer
+      pull request and updates the specs, the Coder writes the code, and the Reviewer
       checks the code and CI.
   flowLabel: Agent chain with human checkpoints
   flow:
@@ -16,8 +16,8 @@
     - { title: Reviewer, kind: agent }
     - { title: Human check, kind: human }
   flowNote: >-
-    Return to the agent goes through comments in the merge request. The task state is a
-    merge request label in GitLab.
+    Return to the agent goes through comments in the pull request. The task state is a
+    pull request label in GitHub.
   highlights:
     - title: A closed perimeter as a security requirement
       body: >-

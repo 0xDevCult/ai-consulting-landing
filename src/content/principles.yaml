@@ -10,7 +10,8 @@
   title: Everything stays with you
   body: >-
     The knowledge base, decision log, prompt templates and policies live in your
-    repository as part of the codebase and keep working after we leave.
+    repository as part of the codebase and keep working after we leave. We care about
+    your experience, because we hope you will recommend us to your friends and partners.
 - id: review-by-impact
   order: 3
   title: Review scaled to impact
@@ -24,11 +25,11 @@
     The main change for a developer: they edit the instructions for agents, and the code
     comes out of them. Fixing agent code by hand is like patching a binary after the
     compiler.
-- id: smaller-teams
+- id: focused-teams
   order: 5
-  title: Teams get smaller
+  title: Teams focus on what matters
   body: >-
-    After adoption, a team of six does the same work with two or three people: agents take
-    over testing and part of the engineering work. Departments that would never get
-    developers assigned get one person who builds tools for them with agents on the ready
-    factory.
+    Agents take over the repetitive work: routine tests, boilerplate and status updates.
+    The same team ships more with less burnout and spends its attention on design,
+    product decisions and the hard problems. Departments that never had developer time
+    get tools that one engineer builds with agents on the ready factory.

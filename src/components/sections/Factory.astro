@@ -11,7 +11,7 @@ const layers = [
   {
     name: "Specifications",
     tag: "specs",
-    body: "Acceptance criteria are linked to tests, so the agent does not invent requirements.",
+    body: "Acceptance criteria become tests before the agent writes code. A task is done only when CI proves it.",
   },
   {
     name: "Knowledge base",
@@ -21,7 +21,7 @@ const layers = [
   {
     name: "Rules and guardrails",
     tag: "agent rules",
-    body: "Agent instructions for your stack and codebase. A person reviews changes that can affect other parts of the system.",
+    body: "Agent instructions for your stack and codebase. A person reviews changes that can affect other parts of the system. Agent rules are versioned and tested: before a rule change goes live, it runs on a set of past tasks, so that the agents do not get worse.",
   },
 ];
 ---
