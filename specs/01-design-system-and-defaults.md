@@ -164,4 +164,7 @@ Diagrams are HTML lists, not SVG, so text wraps and screen readers read them.
 | `.stairs` | Maturity diagram. One column. At `lg`: 4 columns and 4 rows; item *n* takes `grid-column: n` and `grid-row: 5 − n / 5`, so the items rise like stairs. |
 | `.layers` | Factory stack: one column of full-width rows, `gap: var(--spacing-1)`. Each row: name left, `<code>` tag right. Last row (`data-kind="foundation"`): dashed border, `--color-surface` background. |
 
-The only SVG is the logo mark image. No inline SVG.
+The only SVG is the logo mark (`src/assets/brand/logo-mark.svg`: orange mark, transparent
+background). The header and the footer inline it as an Astro SVG component (`aria-hidden`, 32×32).
+`src/assets/brand/logo-tile.svg` (the orange mark on a rounded ink tile) is the alternative
+variant; the site does not use it yet. No other inline SVG.

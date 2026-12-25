@@ -22,11 +22,11 @@ rules), client-side frameworks, View Transitions.
 
 ```
 .github/workflows/{ci.yml,deploy.yml}
-public/{favicon.png,robots.txt}
+public/{favicon.svg,favicon.png,og-index.png,robots.txt}
 scripts/{lint-source.mjs,build-strict.mjs,check-dist.mjs}
 specs/
 src/
-  assets/{fonts/Coconat-Regular.woff2,logo.png,team/denis-pisarev.jpg}
+  assets/{fonts/Coconat-Regular.woff2,brand/logo-mark.svg,brand/logo-tile.svg,team/denis-pisarev.jpg}
   components/
     primitives/   Section.astro, SectionHeader.astro, ButtonLink.astro, Flow.astro
     sections/     Header, Hero, Problem, Maturity, Factory, Trust, Rollout,
@@ -102,7 +102,7 @@ Props: `title?: string`, `description?: string`, `noindex?: boolean`,
 `<head>` contains: charset, viewport, `<title>` (`title ? \`${title} — DevCult\` : SITE.title`),
 meta description, canonical (`new URL(Astro.url.pathname, Astro.site)`), `robots noindex`
 when `noindex` (404 only), font preload for Coconat, the global CSS import,
-`favicon.png`, Open Graph (`og:site_name`, `og:title`, `og:description` =
+`favicon.svg` with a `favicon.png` (512×512) fallback, Open Graph (`og:site_name`, `og:title`, `og:description` =
 `SITE.ogDescription`, `og:url`, `og:type=website`, `og:image` (1200×630) and `twitter:card=summary_large_image`),
 JSON-LD when `jsonLd` is set (`Organization` on `/`, `Article` on each resource; `<` is escaped),
 and last the Umami tag (04).
