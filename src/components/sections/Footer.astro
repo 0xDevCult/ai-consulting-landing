@@ -1,7 +1,6 @@
 ---
-import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
-import logo from "@/assets/logo.png";
+import LogoMark from "@/assets/brand/logo-mark.svg";
 import { SITE } from "@/config/site";
 import { trackEvent } from "@/lib/analytics";
 
@@ -15,7 +14,7 @@ const resources = (await getCollection("resources", (entry) => !entry.data.draft
   <div class="frame">
     <div class="stack">
       <span class="brand">
-        <Image src={logo} alt="" width={32} height={32} densities={[1, 2]} />
+        <LogoMark width={32} height={32} aria-hidden="true" />
         {SITE.brand}
       </span>
       <p>
